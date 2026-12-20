@@ -48,7 +48,7 @@
     }
 
     /* Header */
-    header {
+    header.header-banner {
       position: relative;
       z-index: 1;
       background: linear-gradient(120deg, #6c2bd9 0%, #db2777 55%, #f97316 100%);
@@ -68,19 +68,57 @@
       flex-wrap: wrap;
     }
 
-    .header-text {
+    .header-title-area {
       text-align: left;
-      flex: 1 1 360px;
+      flex: 1 1 320px;
     }
 
-    .header-progress {
+    .header-actions-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf-download {
+      background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);
+      color: #4C1D95;
+      border: 1.5px solid #C4B5FD;
+      padding: 0.78rem 1.15rem;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.22);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pdf-download:hover {
+      background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 100%);
+      color: #3B0764;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.32);
+    }
+
+    .btn-pdf-download svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .score-banner-card {
       flex: 0 1 340px;
       min-width: 260px;
       padding: 1rem 1.15rem;
-      border: 1.5px solid rgba(255,255,255,0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
       border-radius: 16px;
-      background: rgba(255,255,255,0.13);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
       text-align: left;
     }
 
@@ -105,7 +143,7 @@
       height: 10px;
       overflow: hidden;
       border-radius: 999px;
-      background: rgba(255,255,255,0.28);
+      background: rgba(255, 255, 255, 0.28);
     }
 
     .progress-fill {
@@ -118,12 +156,13 @@
 
     @media (max-width: 640px) {
       .header-inner { justify-content: center; }
-      .header-text { text-align: center; flex-basis: 100%; }
-      .header-progress { flex: 1 1 100%; max-width: 420px; }
+      .header-title-area { text-align: center; flex-basis: 100%; }
+      .header-actions-area { justify-content: center; width: 100%; }
+      .score-banner-card { flex: 1 1 100%; max-width: 420px; }
       .header-progress-top { font-size: 0.86rem; }
     }
 
-    .badge {
+    .level-badge {
       display: inline-block;
       background: #fde047;
       color: #3b0764;
@@ -728,53 +767,6 @@
     .drop-target.filled { border-style:solid; background:#fff; }
     .drag-q-item { display:none !important; }
 \n  
-    .header-actions-area {
-      display: grid !important;
-      grid-template-columns: max-content minmax(0, 1fr);
-      align-items: center;
-      gap: 0.9rem;
-      width: 100%;
-    }
-
-    .btn-pdf-download {
-      grid-column: 1;
-      grid-row: 1;
-      justify-self: start;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.72rem 1.15rem;
-      border-radius: 14px;
-      border: 1.5px solid #c4b5fd;
-      background: #ede9fe;
-      color: #4c1d95;
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(76, 29, 149, 0.18);
-      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .btn-pdf-download:hover {
-      background: #ddd6fe;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(76, 29, 149, 0.25);
-    }
-
-    .score-banner-card {
-      grid-column: 2;
-      grid-row: 1;
-      min-width: 0;
-      padding: 1rem 1.15rem;
-      border: 1.5px solid rgba(255,255,255,0.28);
-      border-radius: 16px;
-      background: rgba(255,255,255,0.13);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
-      text-align: left;
-    }
-
     .print-meta-strip {
       display: none;
     }
@@ -870,22 +862,29 @@
         margin: 14mm 12mm;
       }
 
-      * {
+      *, *::before, *::after {
         print-color-adjust: exact !important;
         -webkit-print-color-adjust: exact !important;
+        animation: none !important;
+        transition: none !important;
       }
 
-      body {
-        background: #ffffff !important;
+      html, body {
+        height: auto !important;
+        min-height: 0 !important;
         overflow: visible !important;
+        background: #ffffff !important;
         font-size: 10.5pt;
         line-height: 1.45;
       }
+
+      body { display: block !important; }
 
       header {
         padding: 1.25rem 1.25rem 1.1rem;
         border-radius: 14px;
         box-shadow: none;
+        position: static !important;
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -914,26 +913,43 @@
       }
 
       .container {
+        display: block !important;
+        width: 100% !important;
         max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
         margin: 0.9rem 0 0 !important;
         padding: 0 !important;
       }
 
-      .task-panel {
+      .task-panel,
+      .task-panel.active,
+      .task-panel[style] {
         display: block !important;
-        box-shadow: none !important;
-        padding: 1.15rem !important;
-        margin-bottom: 1.15rem !important;
-        border-radius: 12px;
+        visibility: visible !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
         max-height: none !important;
         overflow: visible !important;
-        break-before: page;
-        page-break-before: always;
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        padding: 1.15rem !important;
+        margin: 0 0 1.15rem !important;
+        border-radius: 12px;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+        break-before: auto !important;
+        page-break-before: auto !important;
+        break-after: page;
+        page-break-after: always;
       }
 
-      .task-panel:first-of-type {
-        break-before: auto;
-        page-break-before: auto;
+      .task-panel:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
       }
 
       .panel-banner,
@@ -962,22 +978,17 @@
         padding: 0.65rem;
       }
 
-      .visual-card img {
-        height: 78px;
-      }
-
-      .results-table-wrap {
-        overflow: visible !important;
-      }
+      .visual-card img { height: 78px; }
+      .results-table-wrap { overflow: visible !important; }
     }
 </style>
 </head>
 <body>
 
-  <header>
+  <header class="header-banner">
     <div class="header-inner">
-      <div class="header-text">
-        <div class="badge">Advanced Vocabulary</div>
+      <div class="header-title-area">
+        <div class="level-badge">Advanced Vocabulary</div>
         <h1>Food &amp; Drink</h1>
         <div class="author">Blanca Climent Domínguez</div>
       </div>
@@ -1004,12 +1015,6 @@
   </header>
 
   <div class="container">
-    <div class="print-meta-strip" id="print-meta-strip" aria-hidden="true">
-      <span><strong>Student:</strong> <span id="print-student-name">—</span></span>
-      <span><strong>Group:</strong> <span id="print-student-group">—</span></span>
-      <span><strong>Average:</strong> <span id="print-avg-status">0.0 / 10 (Provisional)</span></span>
-      <span><strong>Exported:</strong> <span id="print-timestamp">—</span></span>
-    </div>
     <!-- Clickable Task Tags -->
     <div class="task-tags" role="tablist" aria-label="Choose an activity">
       <button type="button" class="tag-btn active" data-tab="activity-1" role="tab" aria-selected="true" onclick="openTab('activity-1')">
@@ -2166,6 +2171,9 @@
     }
 
     function exportWorkshopPDF() {
+      // Refresh scores and receipt data before exporting the complete activity.
+      updateResults();
+
       const now = new Date();
       const formatted = now.toLocaleString(undefined, {
         year: 'numeric',
@@ -2174,10 +2182,16 @@
         hour: '2-digit',
         minute: '2-digit'
       });
+
+      // Preserve current input values in the printed document.
       document.querySelectorAll('input[type="text"]').forEach(inp => {
         inp.setAttribute('value', inp.value);
       });
       syncPrintReceipt(formatted);
+
+      // The print stylesheet displays every activity and the results panel.
+      // No temporary panel switching is needed, so the complete document
+      // remains available throughout the browser's print preview.
       window.print();
     }
 

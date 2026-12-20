@@ -211,6 +211,17 @@
       display: none;
     }
 
+    .print-answer-badge {
+      display: none;
+      margin-left: 0.35rem;
+      padding: 0.08rem 0.45rem;
+      border-radius: 6px;
+      background: #ede9fe;
+      color: #4c1d95;
+      font-weight: 800;
+      font-size: 0.9em;
+    }
+
     /* Clickable Task Tags / Tabs */
     .task-tags {
       display: flex;
@@ -725,6 +736,14 @@
       .result-card { padding: 0.8rem; }
     }
 
+
+    html.printing-all-pages .task-panel,
+    html.printing-all-pages .task-panel.active {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
     @media print {
       @page {
         size: A4 portrait;
@@ -736,15 +755,16 @@
         print-color-adjust: exact !important;
       }
 
-      body {
+      html, body {
         background: #ffffff !important;
         overflow: visible !important;
-        font-size: 9.8pt;
+        height: auto !important;
+        font-size: 9.5pt;
       }
 
       header {
         border-radius: 12px !important;
-        padding: 1.25rem 1.4rem !important;
+        padding: 1.15rem 1.35rem !important;
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -753,6 +773,7 @@
         white-space: normal !important;
       }
 
+      .header-actions,
       .btn-pdf-download,
       .task-tags,
       .action-bar {
@@ -779,12 +800,16 @@
         padding: 0 !important;
       }
 
-      .task-panel {
+      .task-panel,
+      .task-panel.active {
         display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
         box-shadow: none !important;
         margin-bottom: 1.25rem !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        padding: 1.25rem !important;
+        overflow: visible !important;
+        max-height: none !important;
       }
 
       .task-panel[data-panel="results"] {
@@ -792,13 +817,27 @@
         page-break-before: always;
       }
 
+      select.gap-select {
+        display: none !important;
+      }
+
+      .print-answer-badge {
+        display: inline-block !important;
+      }
+
       .q-item,
       .ref-box,
       .panel-banner,
       .student-receipt-box,
-      .receipt-summary-grid {
+      .receipt-summary-grid,
+      .results-cards {
         break-inside: avoid;
         page-break-inside: avoid;
+      }
+
+      p, .q-item {
+        orphans: 3;
+        widows: 3;
       }
 
       h1, h2, h3, h4 {
@@ -1191,7 +1230,7 @@
               <span class="q-num">${idx + 1}.</span>${item.before}<select class="gap-select" aria-label="${labelPrefix} Question ${idx + 1}" onchange="handleInputChange('${item.id}', this.value)">
                 <option value="">— select —</option>
                 ${optsHtml}
-              </select>${item.after}
+              </select><span class="print-answer-badge" data-print-for="${item.id}">[unanswered]</span>${item.after}
             </div>
             <span class="badge-fb"></span>
           </li>
@@ -1350,7 +1389,19 @@
 
     function handleInputChange(qid, value) {
       appState.answers[qid] = value;
+      syncPrintAnswers();
       persistState();
+    }
+
+    function syncPrintAnswers() {
+      document.querySelectorAll('.q-item').forEach(item => {
+        const qid = item.dataset.qid;
+        const badge = item.querySelector('.print-answer-badge');
+        if (!badge) return;
+        const select = item.querySelector('select');
+        const val = select ? select.value : (appState.answers[qid] || '');
+        badge.textContent = val ? val : '[unanswered]';
+      });
     }
 
     function evaluatePanel(panelId, shouldSave) {
@@ -1436,9 +1487,10 @@
       }
     }
 
-    function exportWorkshopPDF() {
+    function syncPrintReceipt() {
       updateResults();
       updateStudentReceipt();
+      syncPrintAnswers();
       const dateEl = document.getElementById('pdf-export-date');
       if (dateEl) {
         dateEl.textContent = 'Exported: ' + new Date().toLocaleDateString('en-GB', {
@@ -1448,7 +1500,23 @@
       document.querySelectorAll('input[type="text"]').forEach(inp => {
         inp.setAttribute('value', inp.value);
       });
-      window.print();
+    }
+
+    function cleanupPrintMode() {
+      document.documentElement.classList.remove('printing-all-pages');
+    }
+
+    function exportWorkshopPDF() {
+      syncPrintReceipt();
+      document.documentElement.classList.add('printing-all-pages');
+      window.addEventListener('afterprint', cleanupPrintMode, { once: true });
+      setTimeout(cleanupPrintMode, 4000);
+      try {
+        window.print();
+      } catch (err) {
+        cleanupPrintMode();
+        alert('No se pudo abrir el diálogo de impresión/PDF automáticamente. Usa Ctrl+P / Cmd+P y elige "Guardar como PDF".');
+      }
     }
 
     function updateResults() {
@@ -1525,6 +1593,7 @@
       delete appState.checked[panelId];
       delete appState.scores[panelId];
 
+      syncPrintAnswers();
       updateResults();
       if (!skipSave) {
         persistState();
@@ -1539,6 +1608,7 @@
     function restoreSavedState() {
       const saved = ScormBridge.loadSuspendData();
       if (!saved || typeof saved !== 'object') {
+        syncPrintAnswers();
         updateResults();
         return;
       }
@@ -1560,6 +1630,8 @@
           if (r.value === val) r.checked = true;
         });
       });
+
+      syncPrintAnswers();
 
       PANEL_IDS.forEach(id => {
         if (appState.checked[id]) {
@@ -1584,6 +1656,7 @@
 
     ScormBridge.init();
     restoreSavedState();
+    window.addEventListener('beforeprint', syncPrintReceipt);
     window.addEventListener('beforeunload', () => ScormBridge.finish());
   </script>
 </body>

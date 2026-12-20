@@ -2917,5 +2917,27 @@ ractice 2: Art &amp; Critique Verbs</td><td class="task-status" id="status-pract
 
     document.addEventListener('DOMContentLoaded', syncPrintReceipt);
   </script>
+  <script>
+  function exportWorkshopPDF() {
+    // Ensure all tabs are visible before printing
+    const panels = document.querySelectorAll('.task-panel');
+    const previousStates = [];
+
+    panels.forEach((panel, i) => {
+      previousStates[i] = panel.style.display;
+      panel.style.display = 'block';
+    });
+
+    // Open the print dialog (user chooses "Save as PDF")
+    window.print();
+
+    // Restore original tab visibility after closing the dialog
+    setTimeout(() => {
+      panels.forEach((panel, i) => {
+        panel.style.display = previousStates[i];
+      });
+    }, 500);
+  }
+</script>
 </body>
 </html>

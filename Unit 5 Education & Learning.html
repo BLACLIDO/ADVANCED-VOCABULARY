@@ -995,8 +995,6 @@
       }
 
       .q-item,
-      .panel-banner,
-      .exercise-block,
       .student-receipt-box,
       .receipt-summary-grid,
       .result-card {
@@ -1004,7 +1002,26 @@
         page-break-inside: avoid;
       }
 
-      h2, h3, h4, .subtask-heading, .exercise-block-header {
+      .panel-banner {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .exercise-block {
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      .exercise-block-header {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      h2, h3, h4, .subtask-heading {
         break-after: avoid;
         page-break-after: avoid;
       }
@@ -2302,7 +2319,19 @@
         inp.setAttribute('value', inp.value);
       });
 
+      // Ensure all tabs are visible before printing
+      const panels = document.querySelectorAll('.task-panel');
+      const previousStates = Array.from(panels, p => p.style.display);
+      panels.forEach(p => { p.style.display = 'block'; });
+
+      const restore = () => {
+        panels.forEach((p, i) => { p.style.display = previousStates[i]; });
+        window.removeEventListener('afterprint', restore);
+      };
+      window.addEventListener('afterprint', restore);
+
       window.print();
+      setTimeout(restore, 1000);
     }
 
     function updateResults() {
@@ -2420,5 +2449,6 @@
     restoreSavedState();
     syncPinnedBoxes();
   </script>
+
 </body>
 </html>

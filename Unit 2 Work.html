@@ -174,6 +174,14 @@
       display: none;
     }
 
+    .print-only-bank {
+      display: none;
+    }
+    .print-select-mirror {
+      display: none;
+    }
+
+
     /* Main Container */
     .container {
       position: relative;
@@ -919,9 +927,31 @@
       .task-tags,
       .action-bar,
       .dnd-bank-wrap,
-      .clear-chip-btn {
+      .clear-chip-btn,
+      select.gap-select {
         display: none !important;
       }
+
+      .print-only-bank {
+        display: block !important;
+        background: #fff7ed;
+        border: 1px solid #fdba74;
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        font-size: 8.8pt;
+        color: #7c2d12;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .print-select-mirror {
+        display: inline !important;
+        font-weight: 800;
+        color: #4e1aa8;
+        border-bottom: 1.5px solid #6c2bd9;
+        padding: 0 4px;
+      }
+
 
       .print-only-meta {
         display: flex !important;
@@ -2328,6 +2358,37 @@
       }
     }
 
+    function preparePrintMirrors() {
+      document.querySelectorAll('input[type="text"]').forEach(inp => {
+        inp.setAttribute('value', inp.value);
+      });
+
+      document.querySelectorAll('select.gap-select').forEach(sel => {
+        let mirror = sel.nextElementSibling;
+        if (!mirror || !mirror.classList || !mirror.classList.contains('print-select-mirror')) {
+          mirror = document.createElement('span');
+          mirror.className = 'print-select-mirror';
+          sel.insertAdjacentElement('afterend', mirror);
+        }
+        mirror.textContent = sel.value ? sel.value : '________';
+      });
+
+      document.querySelectorAll('#dnd-3b-list .drop-zone').forEach(zone => {
+        if (!zone.dataset.value) {
+          zone.textContent = '________________';
+        }
+      });
+    }
+
+    function cleanupPrintMirrors() {
+      document.querySelectorAll('.print-select-mirror').forEach(m => m.remove());
+      document.querySelectorAll('#dnd-3b-list .drop-zone').forEach(zone => {
+        if (!zone.dataset.value) {
+          zone.textContent = '';
+        }
+      });
+    }
+
     function exportWorkshopPDF() {
       updateResults();
       syncPrintReceipt();
@@ -2342,12 +2403,11 @@
         });
       }
 
-      document.querySelectorAll('input[type="text"]').forEach(inp => {
-        inp.setAttribute('value', inp.value);
-      });
-
+      preparePrintMirrors();
       window.print();
     }
+
+    window.addEventListener('afterprint', cleanupPrintMirrors);
 
     function updateResults() {
       const totalTasks = ACTIVITY_IDS.length;
