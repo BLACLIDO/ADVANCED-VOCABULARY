@@ -1,123 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ADVANCED VOCABULARY</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f9fafc;
-      margin: 0;
-      padding: 20px;
-      color: #2c3e50;
-    }
-    h1 {
-      text-align: center;
-      margin-bottom: 30px;
-      font-size: 2rem;
-    }
-    .tree {
-      max-width: 800px;
-      margin: auto;
-      padding: 10px;
-    }
-    details {
-      margin: 10px 0;
-      padding: 10px 14px;
-      border-radius: 6px;
-      background: #ecf0f1;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-    }
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-      color: #2980b9;
-      font-size: 1.1rem;
-    }
-    ul {
-      list-style-type: none;
-      padding-left: 20px;
-      margin: 8px 0;
-    }
-    li {
-      margin: 8px 0;
-      font-size: 1rem;
-    }
-    a {
-      text-decoration: none;
-      color: #34495e;
-      word-wrap: break-word;
-    }
-    a:hover {
-      color: #e74c3c;
-    }
-    @media (max-width: 600px) {
-      body { padding: 10px; }
-      h1 { font-size: 1.6rem; }
-      summary { font-size: 1rem; }
-      li { font-size: 0.95rem; }
-      .tree { padding: 5px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6c2bd9">
+<title>Vocabulary | Course Index</title>
+<style>
+:root{--ink:#1b1e2b;--muted:#62677a;--line:#eadff0;--pink:#db2777}
+*{box-sizing:border-box}
+body{min-height:100vh;margin:0;padding:42px 20px;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,rgba(236,72,153,.13),transparent 28rem),radial-gradient(circle at 90% 90%,rgba(245,158,11,.13),transparent 26rem),#fff8fc}
+.page{width:min(100%,980px);margin:0 auto}
+.hero{position:relative;overflow:hidden;padding:39px 42px 35px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#6c2bd9 0%,#db2777 55%,#f97316 100%);box-shadow:0 18px 42px rgba(108,43,217,.23)}
+.hero:after{content:"Aa";position:absolute;right:30px;bottom:-43px;color:rgba(255,255,255,.10);font-size:clamp(8rem,22vw,14rem);line-height:1;font-weight:900;pointer-events:none}
+.eyebrow{display:inline-block;margin-bottom:13px;padding:6px 11px;border:1px solid rgba(255,255,255,.32);border-radius:999px;color:#fff4fb;font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+h1{position:relative;z-index:1;margin:0;font-size:clamp(2rem,5vw,3.15rem);line-height:1.08;letter-spacing:-.045em}
+.intro{position:relative;z-index:1;max-width:560px;margin:13px 0 0;color:#fff1f7;font-size:1.03rem;line-height:1.6}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 4px 15px}
+.section-heading h2{margin:0;font-size:1.2rem}
+.section-heading span{color:var(--muted);font-size:.88rem}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.topic-card{display:flex;align-items:center;gap:14px;min-height:82px;padding:15px 18px;border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none;background:#fff;box-shadow:0 4px 14px rgba(78,26,168,.055);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.topic-card:hover{transform:translateY(-3px);border-color:#e9a8cc;box-shadow:0 12px 24px rgba(108,43,217,.11)}
+.topic-card:focus-visible{outline:3px solid #d8b4fe;outline-offset:3px}
+.topic-number{display:grid;flex:0 0 44px;width:44px;height:44px;place-items:center;border-radius:13px;color:#8b1c75;background:linear-gradient(135deg,#fce7f3,#f3e8ff);font-size:.88rem;font-weight:900}
+.topic-name{flex:1;font-size:.97rem;font-weight:750;line-height:1.35}
+.arrow{color:#b18aa8;font-size:1.35rem;transition:transform .18s ease,color .18s ease}
+.topic-card:hover .arrow{transform:translateX(4px);color:var(--pink)}
+footer{margin-top:30px;color:#a18b9d;text-align:center;font-size:.82rem}
+@media(max-width:620px){body{padding:20px 13px}.hero{padding:30px 24px 27px;border-radius:19px}.hero:after{right:8px;bottom:-23px}.topics{grid-template-columns:1fr;gap:10px}.topic-card{min-height:74px;padding:13px 15px}.section-heading{margin-top:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
 </head>
 <body>
-  <h1>ADVANCED VOCABULARY</h1>
-
-  <div class="tree">
-    <!-- ACTIVITIES Folder -->
-    <details>
-      <summary>ACTIVITIES</summary>
-      <ul>
-        <!-- Communication and language Subfolder -->
-        <details>
-          <summary>Communication and language</summary>
-          <ul>
-            <li><a href="ACTIVITIES/Communication and language/Communication and language 1.html" target="_blank">Communication and language 1</a></li>
-            <li><a href="ACTIVITIES/Communication and language/Communication and language 2.html" target="_blank">Communication and language 2</a></li>
-            <li><a href="ACTIVITIES/Communication and language/Communication and language 3.html" target="_blank">Communication and language 3</a></li>
-            <li><a href="ACTIVITIES/Communication and language/Communication and language - Practice.html" target="_blank">Communication and language - Practice</a></li>
-            <li><a href="ACTIVITIES/Communication and language/Communication and language - Game map.html" target="_blank">Communication and language - Game map</a></li>
-          </ul>
-        </details>
-      </ul>
-    </details>
-
-    <!-- COURSE PRESENTATIONS Folder -->
-    <details>
-      <summary>COURSE PRESENTATIONS</summary>
-      <ul>
-        <li><a href="COURSE PRESENTATIONS/Communication and language.html" target="_blank">Communication and language</a></li>
-        <li><a href="COURSE PRESENTATIONS/Work and careers.html" target="_blank">Work and careers</a></li>
-        <li><a href="COURSE PRESENTATIONS/Arts and media.html" target="_blank">Arts and media</a></li>
-        <li><a href="COURSE PRESENTATIONS/Relationships and people.html" target="_blank">Relationships and people</a></li>
-        <li><a href="COURSE PRESENTATIONS/Education and learning.html" target="_blank">Education and learning</a></li>
-        <li><a href="COURSE PRESENTATIONS/Money and finance.html" target="_blank">Money and finance</a></li>
-        <li><a href="COURSE PRESENTATIONS/Behaviour and appearance.html" target="_blank">Behaviour and appearance</a></li>
-        <li><a href="COURSE PRESENTATIONS/Body and health.html" target="_blank">Body and health</a></li>
-        <li><a href="COURSE PRESENTATIONS/Food and drink.html" target="_blank">Food and drink</a></li>
-        <li><a href="COURSE PRESENTATIONS/Science and technology.html" target="_blank">Science and technology</a></li>
-        <li><a href="COURSE PRESENTATIONS/Sports and leisure.html" target="_blank">Sports and leisure</a></li>
-      </ul>
-    </details>
-
-  <!-- ADVANCED VOCABULARY BOOK Folder -->
-<details>
-  <summary>ADVANCED VOCABULARY BOOK</summary>
-  <ul>
-    <li>
-      <a href="ADVANCED VOCABULARY BOOK/ADVANCED VOCABULARY BOOK.html" target="_blank">
-        ADVANCED VOCABULARY BOOK
-      </a>
-    </li>
-    <li>
-      <a href="ADVANCED VOCABULARY BOOK/STUDENT'S ADVANCED VOCABULARY BOOK.html" target="_blank">
-        STUDENT'S ADVANCED VOCABULARY BOOK
-      </a>
-    </li>
-  </ul>
-</details>
-
-  </div>
+<main class="page">
+<header class="hero">
+<div class="eyebrow">English · Advanced level</div>
+<h1>Vocabulary</h1>
+<p class="intro">Explore the course topics and expand your vocabulary, one unit at a time.</p>
+</header>
+<div class="section-heading"><h2>Course units</h2><span>8 units</span></div>
+<nav class="topics" aria-label="Vocabulary course units">
+<a class="topic-card" href="Unit 1 Languages.html" target="_blank" rel="noopener"><span class="topic-number">01</span><span class="topic-name">Unit 1 Languages</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="Unit 2 Work.html" target="_blank" rel="noopener"><span class="topic-number">02</span><span class="topic-name">Unit 2 Work</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="Unit 3 Arts & Leisure.html" target="_blank" rel="noopener"><span class="topic-number">03</span><span class="topic-name">Unit 3 Arts & Leisure</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="Unit 4 Relationships.html" target="_blank" rel="noopener"><span class="topic-number">04</span><span class="topic-name">Unit 4 Relationships</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="Unit 5 Education & Learning.html" target="_blank" rel="noopener"><span class="topic-number">05</span><span class="topic-name">Unit 5 Education & Learning</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="Unit 6 Money & Consumerism.html" target="_blank" rel="noopener"><span class="topic-number">06</span><span class="topic-name">Unit 6 Money & Consumerism</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="Unit 7 Behaviour & Appearance.html" target="_blank" rel="noopener"><span class="topic-number">07</span><span class="topic-name">Unit 7 Behaviour & Appearance</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="Unit 8 Food & Drink.html" target="_blank" rel="noopener"><span class="topic-number">08</span><span class="topic-name">Unit 8 Food & Drink</span><span class="arrow" aria-hidden="true">→</span></a>
+</nav>
+<footer>Vocabulary · Course index</footer>
+</main>
 </body>
 </html>
